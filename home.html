@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>单词组记 · 首页</title>
+  <link rel="stylesheet" href="css/app.css?v=20261208c">
+  <link rel="stylesheet" href="css/exam.css?v=20261208c">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark sm">W</span>
+        <span class="side-brand-text">单词组记</span>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item is-active" data-view="profile" data-title="我的" data-sub="查看账号信息与当前学习书籍">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.6"></circle>
+            <path d="M4.8 20c1.2-3.6 3.9-5.4 7.2-5.4s6 1.8 7.2 5.4"></path>
+          </svg>
+          <span>我的</span>
+        </button>
+
+        <button class="nav-item" data-view="books" data-title="书籍与单词目录" data-sub="浏览单词书与其中的单词列表">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.5C10.5 5 8.5 4.3 6 4.3v13c2.5 0 4.5.7 6 2.2 1.5-1.5 3.5-2.2 6-2.2v-13c-2.5 0-4.5.7-6 2.2z"></path>
+            <path d="M12 6.5v13"></path>
+          </svg>
+          <span>书籍与单词目录</span>
+        </button>
+
+        <button class="nav-item" data-view="study" data-title="背单词" data-sub="按记忆状态循环复习今天要背的单词">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 3 7.6l9 4.6 9-4.6L12 3z"></path>
+            <path d="m3 12.4 9 4.6 9-4.6"></path>
+            <path d="m3 16.8 9 4.6 9-4.6"></path>
+          </svg>
+          <span>背单词</span>
+        </button>
+
+        <button class="nav-item" data-view="exam" data-title="考试" data-sub="随机抽题自测，并查看历史成绩">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4.5" y="4.6" width="15" height="16" rx="2.6"></rect>
+            <path d="M8.6 3.2h6.8v2.7H8.6z"></path>
+            <path d="m9 13.2 2.1 2.1 4-4.1"></path>
+          </svg>
+          <span>考试</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <button class="nav-item" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 17.4V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1.6"></path>
+            <path d="M11 12h9"></path>
+            <path d="m17.2 8.6 3.4 3.4-3.4 3.4"></path>
+          </svg>
+          <span>退出登录</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">我的</h1>
+          <p class="page-sub" id="pageSub">查看账号信息与当前学习书籍</p>
+        </div>
+        <div class="topbar-user" id="topbarUser" hidden>
+          <span class="topbar-avatar" id="topAvatar">W</span>
+          <span class="topbar-name" id="topName">—</span>
+        </div>
+      </header>
+
+      <!-- 我的 -->
+      <section class="view" id="view-profile">
+        <div class="grid">
+          <article class="card">
+            <div class="profile-head">
+              <div class="avatar-lg" id="profileAvatar">W</div>
+              <div>
+                <h2 class="profile-name" id="profileName">加载中…</h2>
+                <p class="profile-account" id="profileAccount">正在读取账号信息</p>
+              </div>
+            </div>
+
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>用户 ID</dt>
+                <dd id="metaId">—</dd>
+              </div>
+              <div class="meta-row">
+                <dt>账号</dt>
+                <dd id="metaUsername">—</dd>
+              </div>
+              <div class="meta-row">
+                <dt>姓名</dt>
+                <dd id="metaName">—</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3 class="card-title">当前书籍</h3>
+              <div class="book-total">
+                <span class="book-total-label">累计已背</span>
+                <strong class="book-total-value" id="bookTotalValue">—</strong>
+                <span class="book-total-unit">词</span>
+              </div>
+            </div>
+            <p class="card-desc">选择一本单词书作为当前学习目标，切换后立即同步到服务器。</p>
+
+            <div class="dropdown" id="bookDropdown">
+              <button class="dropdown-trigger" id="bookTrigger" type="button"
+                      aria-haspopup="listbox" aria-expanded="false" aria-controls="bookMenu" disabled>
+                <span class="dropdown-value is-placeholder" id="bookValue">加载中…</span>
+                <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <div class="dropdown-menu" id="bookMenu" role="listbox" aria-label="单词书列表"></div>
+            </div>
+
+            <p class="hint" id="bookHint">—</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 书籍与单词目录 -->
+      <section class="view" id="view-books" hidden>
+        <div class="catalog">
+          <aside class="card catalog-side">
+            <div class="panel-head">
+              <h3 class="card-title">单词书</h3>
+              <span class="panel-count" id="bookCount">—</span>
+            </div>
+            <p class="card-desc">勾选左侧的书籍，右侧展示其中的单词，可多选。</p>
+
+            <div class="book-list" id="bookList">
+              <p class="book-loading">正在加载书籍…</p>
+            </div>
+
+            <button class="btn btn-ghost btn-sm btn-block" id="bookClearBtn" type="button" disabled>清空选择</button>
+          </aside>
+
+          <section class="card catalog-main">
+            <div class="words-toolbar">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="6.4"></circle>
+                  <path d="m16 16 4.2 4.2"></path>
+                </svg>
+                <input class="search-input" id="wordKeyword" type="text" autocomplete="off"
+                       placeholder="使用中文或者字母进行模糊查询">
+                <button class="btn btn-primary btn-sm" id="wordSearchBtn" type="button">搜索</button>
+              </div>
+
+              <div class="filter-box">
+                <div class="filter">
+                  <span class="filter-label">状态</span>
+                  <div id="filterStatus"></div>
+                </div>
+
+                <div class="filter">
+                  <span class="filter-label">排列方式</span>
+                  <div id="filterSortBy"></div>
+                </div>
+
+                <div class="filter">
+                  <span class="filter-label">顺序</span>
+                  <div id="filterSortOrder"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="word-table">
+                <thead>
+                  <tr>
+                    <th class="col-word">单词</th>
+                    <th class="col-cn">中文翻译</th>
+                    <th class="col-status">目前状态</th>
+                    <th class="col-forget">忘记次数</th>
+                  </tr>
+                </thead>
+                <tbody id="wordTbody"></tbody>
+              </table>
+
+              <div class="table-empty" id="wordEmpty">
+                <p class="empty-title" id="wordEmptyTitle">还没有选择单词书</p>
+                <p class="empty-desc" id="wordEmptyDesc">在左侧勾选一本或多本单词书，右侧会显示其中的单词</p>
+              </div>
+            </div>
+
+            <div class="words-foot">
+              <div class="page-size">
+                <span>每页</span>
+                <div id="pageSize"></div>
+                <span>条</span>
+                <span class="total-text" id="wordTotal"></span>
+              </div>
+
+              <div class="pager" id="pager"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 背单词 -->
+      <section class="view" id="view-study" hidden>
+        <!-- 准备区 -->
+        <div class="study-setup" id="studySetup">
+          <article class="card">
+            <h3 class="card-title">选择单词书</h3>
+            <p class="card-desc">可以多选，背诵时会从选中的书里挑单词。默认选中「我的」里的当前书籍。</p>
+
+            <div class="study-books-head">
+              <p class="hint" id="studyBookHint">—</p>
+              <div class="study-books-actions">
+                <button class="link-btn" id="studySelectAll" type="button">全选</button>
+                <button class="link-btn" id="studyClearAll" type="button">清空</button>
+              </div>
+            </div>
+
+            <div class="study-books" id="studyBookList"></div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">本次背诵数量</h3>
+            <p class="card-desc">系统会从这本书里挑出还没记住的单词，数量不足时按实际数量返回。</p>
+            <div class="chips" id="studySizeChips">
+              <button class="chip" data-size="5" type="button">5 个</button>
+              <button class="chip is-active" data-size="10" type="button">10 个</button>
+              <button class="chip" data-size="20" type="button">20 个</button>
+              <button class="chip" data-size="30" type="button">30 个</button>
+              <label class="chip chip-input" id="studySizeCustomWrap">
+                <input class="chip-field" id="studySizeCustom" type="text" inputmode="numeric"
+                       autocomplete="off" placeholder="自定义" aria-label="自定义本次背诵数量">
+                <span class="chip-unit">个</span>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-block" id="studyStartBtn" type="button">开始背单词</button>
+
+            <div class="study-stats" id="studyStats">
+              <div class="stat">
+                <span class="stat-label">总计</span>
+                <span class="stat-value" id="statTotal">—</span>
+              </div>
+              <div class="stat stat--ok">
+                <span class="stat-label">已背</span>
+                <span class="stat-value" id="statLearned">—</span>
+              </div>
+              <div class="stat stat--todo">
+                <span class="stat-label">未背</span>
+                <span class="stat-value" id="statRemain">—</span>
+              </div>
+            </div>
+            <div class="stat-bar"><span class="stat-bar-fill" id="statBar"></span></div>
+          </article>
+        </div>
+
+        <!-- 进行区 -->
+        <div class="study-run" id="studyRun" hidden>
+          <div class="study-top">
+            <span class="study-progress" id="studyProgress">1 / 10</span>
+            <button class="btn btn-ghost btn-sm" id="studyQuitBtn" type="button">结束本轮</button>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="studyBar"></span></div>
+
+          <div class="card study-card">
+            <p class="study-word" id="studyWord">—</p>
+
+            <div class="meaning-box">
+              <p class="meaning-placeholder" id="studyMeaningGhost">先想一想它的中文意思</p>
+              <p class="meaning-text is-hidden" id="studyMeaning">—</p>
+              <button class="meaning-toggle" id="studyShowMeaning" type="button">显示中文</button>
+            </div>
+
+            <div class="choice-row" id="studyChoices">
+              <button class="choice choice-ok" data-status="0" type="button">
+                <span class="choice-label">记得</span>
+                <span class="choice-sub">不再出现</span>
+              </button>
+              <button class="choice choice-fuzzy" data-status="1" type="button">
+                <span class="choice-label">模糊</span>
+                <span class="choice-sub">再看 1 次</span>
+              </button>
+              <button class="choice choice-bad" data-status="2" type="button">
+                <span class="choice-label">不记得</span>
+                <span class="choice-sub">再看 2 次</span>
+              </button>
+            </div>
+
+            <p class="choice-tip" id="studyChoiceTip">选一个记忆状态，再点「下一题」</p>
+            <button class="btn btn-primary btn-block study-next" id="studyNextBtn" type="button" disabled>下一题</button>
+          </div>
+        </div>
+
+        <!-- 完成区 -->
+        <div class="study-done" id="studyDone" hidden>
+          <div class="card done-card">
+            <span class="done-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12.5 4.5 4.5L19 7"></path>
+              </svg>
+            </span>
+            <h3 class="done-title">本轮完成</h3>
+            <p class="done-desc" id="studyDoneDesc">本轮共背诵 10 个单词</p>
+            <div class="done-actions">
+              <button class="btn btn-primary" id="studyAgainBtn" type="button">再来一轮</button>
+              <button class="btn btn-ghost" id="studyBackBtn" type="button">返回选择</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 考试 -->
+      <section class="view" id="view-exam" hidden>
+        <div class="exam-layout">
+          <!-- 左侧：考试列表 + 创建入口 -->
+          <div class="exam-side">
+            <div class="exam-list-wrap">
+              <div class="exam-list-head">
+                <h3 class="exam-list-title">我的考试</h3>
+                <span class="exam-list-count" id="examCount">—</span>
+              </div>
+              <div class="exam-list" id="examList">
+                <p class="exam-list-empty">正在加载考试…</p>
+              </div>
+            </div>
+
+            <div class="exam-create">
+              <button class="btn btn-primary btn-block exam-create-btn" id="examCreateBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+                <span>创建考试</span>
+              </button>
+              <p class="exam-create-tip">选择单词书与题量，创建后立即开始计时</p>
+            </div>
+          </div>
+
+          <!-- 右侧：考试详情 -->
+          <div class="exam-detail">
+            <div class="empty" id="examDetailEmpty">
+              <span class="empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="4.6" width="15" height="16" rx="2.6"></rect>
+                  <path d="m9 13.2 2.1 2.1 4-4.1"></path>
+                </svg>
+              </span>
+              <p class="empty-title">还没有选择考试</p>
+              <p class="empty-desc">从左侧选择一场已结束的考试，查看题目与得分</p>
+            </div>
+
+            <div class="exam-pending" id="examDetailPending" hidden>
+              <span class="exam-pending-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.4"></circle>
+                  <path d="M12 7.6v4.9l3.2 1.9"></path>
+                </svg>
+              </span>
+              <p class="exam-pending-title" id="examPendingTitle">这场考试还没有结束</p>
+              <p class="exam-pending-desc" id="examPendingDesc"></p>
+            </div>
+
+            <div class="exam-detail-body" id="examDetailBody" hidden>
+              <div class="card exam-summary" id="examSummary"></div>
+
+              <div class="card exam-questions">
+                <div class="exam-questions-head">
+                  <h3 class="card-title">题目详情</h3>
+                  <span class="panel-count" id="examQuestionCount">—</span>
+                </div>
+                <div class="exam-question-list" id="examQuestionList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- 确认弹窗 -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 class="modal-title" id="confirmTitle">确认操作</h2>
+      <p class="modal-desc" id="confirmDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" id="confirmCancel" type="button">取消</button>
+        <button class="btn btn-danger btn-sm" id="confirmOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 答题浮层 -->
+  <div class="exam-run" id="examRun" hidden>
+    <div class="exam-run-card" role="dialog" aria-modal="true" aria-labelledby="examRunName">
+      <header class="exam-run-head">
+        <div>
+          <p class="exam-run-name" id="examRunName">考试</p>
+          <p class="exam-run-meta" id="examRunMeta">第 1 / 1 题</p>
+        </div>
+        <div class="exam-run-tools">
+          <button class="btn btn-ghost btn-sm" id="examQuitBtn" type="button">退出考试</button>
+          <div class="exam-timer" id="examTimer">--:--</div>
+        </div>
+      </header>
+
+      <div class="exam-run-bar"><span id="examRunBar"></span></div>
+
+      <div class="exam-run-body">
+        <p class="exam-q-index" id="examQIndex">第 1 题</p>
+        <p class="exam-q-text" id="examQText">—</p>
+        <div class="exam-opts" id="examOpts"></div>
+      </div>
+
+      <footer class="exam-run-foot">
+        <button class="btn btn-ghost" id="examPrevBtn" type="button">上一题</button>
+        <button class="btn btn-primary" id="examNextBtn" type="button">下一题</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 创建考试 -->
+  <div class="modal" id="examCreateModal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card exam-create-card" role="dialog" aria-modal="true" aria-labelledby="examCreateTitle">
+      <h2 class="modal-title" id="examCreateTitle">创建考试</h2>
+      <p class="modal-desc">从所选单词书中随机抽题，创建后立即开始计时。</p>
+
+      <label class="field">
+        <span class="field-label">试卷名称<span class="field-opt">选填</span></span>
+        <input class="field-input" id="examNameInput" type="text" maxlength="30"
+               placeholder="例如：四级冲刺模拟卷">
+      </label>
+
+      <div class="field">
+        <span class="field-label">选择单词书</span>
+        <div class="exam-book-picker" id="examBookPicker">
+          <p class="field-hint">正在加载…</p>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">英译中</span>
+          <input class="field-input" id="examEnSize" type="text" inputmode="numeric" value="5">
+        </label>
+        <label class="field">
+          <span class="field-label">中译英</span>
+          <input class="field-input" id="examCnSize" type="text" inputmode="numeric" value="5">
+        </label>
+        <label class="field">
+          <span class="field-label">时长（分钟）</span>
+          <input class="field-input" id="examDuration" type="text" inputmode="numeric" value="10">
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" id="examCreateCancel" type="button">取消</button>
+        <button class="btn btn-primary btn-sm" id="examCreateSubmit" type="button">创建并开始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用提示 -->
+  <div class="modal" id="examNoticeModal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="examNoticeTitle">
+      <h2 class="modal-title" id="examNoticeTitle">提示</h2>
+      <p class="modal-desc" id="examNoticeDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" id="examNoticeOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 交卷确认 -->
+  <div class="modal" id="examConfirmModal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="examConfirmTitle">
+      <h2 class="modal-title" id="examConfirmTitle">提交试卷</h2>
+      <p class="modal-desc" id="examConfirmDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" id="examConfirmCancel" type="button">取消</button>
+        <button class="btn btn-primary btn-sm" id="examConfirmOk" type="button">提交</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重命名考试 -->
+
+  <!-- 成绩 -->
+  <div class="modal" id="examScoreModal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card exam-score-card" role="dialog" aria-modal="true" aria-labelledby="examScoreDesc">
+      <p class="exam-score-title">考试已经结束</p>
+      <p class="exam-score-desc" id="examScoreDesc">本次考试得分</p>
+      <div class="exam-score-big">
+        <span id="examScoreValue">0</span>
+        <span class="exam-score-big-unit">分</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" id="examScoreOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=20261208c"></script>
+  <script src="js/home.js?v=20261208c"></script>
+  <script src="js/exam.js?v=20261208c"></script>
+</body>
+</html>

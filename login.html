@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>登录 · 单词组记</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="auth-body">
+  <span class="auth-decor decor-1"></span>
+  <span class="auth-decor decor-2"></span>
+
+  <main class="auth-card">
+    <div class="brand">
+      <span class="brand-mark">W</span>
+      <div>
+        <h1 class="brand-title">单词组记</h1>
+        <p class="brand-sub">Word Mark · 每天记住一点点</p>
+      </div>
+    </div>
+
+    <h2 class="auth-title" id="authTitle">欢迎回来</h2>
+    <p class="auth-desc" id="authDesc">登录后继续你的单词记忆计划</p>
+
+    <form id="loginForm" class="auth-form" novalidate>
+      <label class="field">
+        <span class="field-label">账号</span>
+        <input id="username" name="username" type="text" placeholder="请输入账号"
+               autocomplete="username" spellcheck="false" required>
+      </label>
+
+      <label class="field">
+        <span class="field-label">密码</span>
+        <input id="password" name="password" type="password" placeholder="请输入密码"
+               autocomplete="current-password" required>
+      </label>
+
+      <p id="formError" class="form-error" hidden></p>
+
+      <button id="loginBtn" class="btn btn-primary btn-block" type="submit">登录</button>
+      <button id="toRegisterBtn" class="btn btn-ghost btn-block" type="button">还没有账号？去注册</button>
+    </form>
+
+    <form id="registerForm" class="auth-form" novalidate hidden>
+      <label class="field">
+        <span class="field-label">账号</span>
+        <input id="regUsername" type="text" placeholder="3~20 位字母、数字或下划线"
+               autocomplete="username" spellcheck="false" maxlength="20" required>
+      </label>
+
+      <label class="field">
+        <span class="field-label">姓名（选填，不填则用账号名）</span>
+        <input id="regName" type="text" placeholder="怎么称呼你" maxlength="20">
+      </label>
+
+      <label class="field">
+        <span class="field-label">密码</span>
+        <input id="regPassword" type="password" placeholder="6~20 位"
+               autocomplete="new-password" maxlength="20" required>
+      </label>
+
+      <label class="field">
+        <span class="field-label">确认密码</span>
+        <input id="regPassword2" type="password" placeholder="再输入一次"
+               autocomplete="new-password" maxlength="20" required>
+      </label>
+
+      <p id="regError" class="form-error" hidden></p>
+
+      <button id="registerBtn" class="btn btn-primary btn-block" type="submit">注 册</button>
+      <button id="toLoginBtn" class="btn btn-ghost btn-block" type="button">已有账号？去登录</button>
+    </form>
+
+    <p class="auth-foot">登录即表示你同意使用本系统进行单词学习</p>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -271,7 +271,7 @@
     els.trigger.disabled = false;
   }
 
-  /* --------------------------------------------------- 已背单词数量统计 */
+  /* --------------------------------------------------- 已掌握单词数量统计 */
 
   /** 查询符合条件的单词数量（POST /word/queryCount，data 是纯数字） */
   async function countQuery(body) {
@@ -279,14 +279,12 @@
     return Number(value) || 0;
   }
 
-  /** 某几本书「背过」的词数 = 总数 - 未学数（status = -1 表示未学） */
-  async function learnedCountOf(bookIds) {
-    var total = await countQuery({ bookIds: bookIds });
-    var unlearned = await countQuery({ bookIds: bookIds, status: -1 });
-    return Math.max(0, total - unlearned);
+  /** 某几本书记为「记得」（status = 0）的词数 */
+  async function masteredCountOf(bookIds) {
+    return await countQuery({ bookIds: bookIds, status: 0 });
   }
 
-  /** 我的页：给每个书籍选项补「已背 N」，底部显示累计 */
+  /** 我的页：给每个书籍选项补「已掌握 N」，底部显示累计 */
   async function loadBookStats(books) {
     if (!books.length) {
       els.bookTotal.textContent = '0';
@@ -295,10 +293,10 @@
 
     els.bookTotal.textContent = '—';
 
-    var learnedList;
+    var masteredList;
     try {
-      learnedList = await Promise.all(books.map(function (book) {
-        return learnedCountOf([book.bookId]).catch(function () { return null; });
+      masteredList = await Promise.all(books.map(function (book) {
+        return masteredCountOf([book.bookId]).catch(function () { return null; });
       }));
     } catch (e) {
       els.bookTotal.textContent = '—';
@@ -308,14 +306,14 @@
     var total = 0;
     var allFailed = true;
 
-    learnedList.forEach(function (learned, index) {
-      if (learned === null || learned === undefined) return;
+    masteredList.forEach(function (mastered, index) {
+      if (mastered === null || mastered === undefined) return;
 
       allFailed = false;
-      total += learned;
+      total += mastered;
 
       var badge = els.menu.querySelector('.option-count[data-book-id="' + books[index].bookId + '"]');
-      if (badge) badge.textContent = '已背 ' + learned;
+      if (badge) badge.textContent = '已掌握 ' + mastered;
     });
 
     els.bookTotal.textContent = allFailed ? '—' : String(total);
@@ -768,8 +766,7 @@
         method: 'PUT',
         body: {
           wordId: row.wordId,
-          status: status,
-          remainTimes: status
+          status: status
         }
       });
 
@@ -1276,9 +1273,9 @@
 
     try {
       var total = await countQuery({ bookIds: ids });
-      var unlearned = await countQuery({ bookIds: ids, status: -1 });
+      var mastered = await countQuery({ bookIds: ids, status: 0 });
       if (seq !== statsSeq) return;
-      setStudyStats(total, Math.max(0, total - unlearned));
+      setStudyStats(total, Math.max(0, mastered));
     } catch (e) {
       // 错误提示已由 Api.request 统一弹出
     }
@@ -1589,7 +1586,7 @@
     studyEls.bar.style.width = '100%';
     studyEls.doneDesc.textContent = '本轮共背诵 ' + study.words.length + ' 个单词';
     showStudyPanel('done');
-    refreshStudyStats();   // 背完后刷新「已背 / 未背」
+    refreshStudyStats();   // 背完后刷新「已掌握 / 未掌握」
   }
 
   /* ------------------------------------------------------------------ 启动 */

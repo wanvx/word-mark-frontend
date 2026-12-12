@@ -8,3 +8,6 @@ Thumbs.db
 # 本项目为纯静态页面，无构建产物
 node_modules/
 dist/
+
+# nginx 自带的错误页，不属于本项目
+50x.html
